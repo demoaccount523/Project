@@ -1,0 +1,118 @@
+package pages;
+
+import java.time.Duration;
+import java.util.List;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+public class AirBNB_Experience 
+{
+	public static void main(String[] args) throws InterruptedException
+	{
+		String month="May 2026";
+		String date="30";
+		
+		//boolean value= true;
+		
+		WebDriver driver=new ChromeDriver();
+		driver.manage().window().maximize();
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+		driver.get("https://www.airbnb.co.in/");
+		driver.findElement(By.id("search-block-tab-EXPERIENCES")).click();
+	
+		WebElement place=driver.findElement(By.xpath("//div[@class='f67r5k6 atm_mk_h2mmj6 atm_wq_cs5v99 atm_vy_1osqo2v atm_jb_idpfg4 atm_ks_zryt35 f8h9euk atm_l8_115qw9y dir dir-ltr']"));
+		place.click();
+		
+		driver.findElement(By.xpath("//input[@class='fp9kp52 atm_9s_1ulexfb atm_3f_idpfg4 atm_gi_idpfg4 atm_l8_idpfg4 atm_vy_1osqo2v atm_26_glywfm atm_c8_1h3mmnw atm_g3_1vnrj90 atm_fr_b3emyl atm_cs_1mexzig atm_7l_1dmvgf5 atm_sq_1l2sidv atm_vv_1q9ccgz atm_ks_zryt35 atm_c8_1h3mmnw_3ykvna atm_g3_1vnrj90_3ykvna atm_fr_b3emyl_3ykvna atm_cs_1dh25pa_3ykvna atm_7l_1kkyeqd_3ykvna atm_9s_glywfm_169oxbr atm_9s_glywfm_10uishg atm_9s_glywfm_136h51u atm_kd_glywfm_pfnrn2 atm_ll_1fwxnve_c2x6ez dir dir-ltr']")).sendKeys("Goa");
+		
+		driver.findElement(By.xpath("//div[@class='f67r5k6 atm_mk_h2mmj6 atm_l8_1ieir7h atm_wq_cs5v99 atm_vy_1osqo2v atm_jb_idpfg4 atm_ks_zryt35 dir dir-ltr']")).click();
+		
+		
+		
+		//System.out.println(dates);
+		
+		//date1.click();	
+		
+		
+//		while(true)
+//		{
+//			String month_1=driver.findElement(By.xpath("//h2[@class='h1d0twz0 atm_c8_exct8b atm_g3_gktfv atm_cs_1mexzig atm_7l_1dmvgf5 atm_vy_1osqo2v atm_vb_glywfm atm_h3_qslrf5 atm_gq_qslrf5 atm_r3_1h6ojuz dir dir-ltr']")).getText();
+//			System.out.println(month_1);
+//			
+//			if(month_1.equalsIgnoreCase(month))
+//			{
+//				
+//				//WebDriverWait wait = new WebDriverWait(driver,Duration.ofSeconds(10));
+//				//By xpath1= 
+//				//wait.until(ExpectedConditions.stalenessOf((WebElement) By.xpath("//div[@class='mjfhmhj atm_9s_11p5wf0 atm_dz_1u8mbql atm_n5_fvkkyg atm_84_hms6az atm_vy_1osqo2v atm_l8_1w78mzc atm_ks_zryt35 atm_fb_1cl4t0h s1uax1lc atm_gw_w1gvyb dir dir-ltr']/button[contains(text(),'\"+date+\"')]")));
+//				Thread.sleep(3000);
+//				WebElement date1 =driver.findElement(By.xpath("//div[@class='mjfhmhj atm_9s_11p5wf0 atm_dz_1u8mbql atm_n5_fvkkyg atm_84_hms6az atm_vy_1osqo2v atm_l8_1w78mzc atm_ks_zryt35 atm_fb_1cl4t0h s1uax1lc atm_gw_w1gvyb dir dir-ltr']/button[contains(text(),'"+date+"')]"));
+//				date1.click();
+//				break;
+//				
+//			}
+//			else
+//			{
+//				Thread.sleep(3000);
+//				driver.findElement(By.xpath("(//button[contains(@class,'l1ovpqvx atm_npmupv_14b5rvc_10sa') and @type='button'])[2]")).click();
+//				
+//			}
+//	}
+		
+		while (true) 
+		{
+			
+		    WebElement monthHeader = driver.findElement(By.xpath("//h2[@class='h1d0twz0 atm_c8_exct8b atm_g3_gktfv atm_cs_1mexzig atm_7l_1dmvgf5 atm_vy_1osqo2v atm_vb_glywfm atm_h3_qslrf5 atm_gq_qslrf5 atm_r3_1h6ojuz dir dir-ltr']"));
+		    String month_1 = monthHeader.getText();
+
+		    if (month_1.equalsIgnoreCase(month)) 
+		    {
+		        System.out.println("Found target month: " + month_1);
+		        
+		        try 
+		        {
+		            // Use your exact XPath for the date
+		            WebElement date1 = driver.findElement(By.xpath("//div[@class='mjfhmhj atm_9s_11p5wf0 atm_dz_1u8mbql atm_n5_fvkkyg atm_84_hms6az atm_vy_1osqo2v atm_l8_1w78mzc atm_ks_zryt35 atm_fb_1cl4t0h s1uax1lc atm_gw_w1gvyb dir dir-ltr']/button[contains(text(),'" + date + "')]"));
+		            date1.click();
+		            break; // Success!
+		        } 
+		        catch (org.openqa.selenium.StaleElementReferenceException e) 
+		        {
+		            // If the element went stale (animation), the loop will run again and try one more time
+		            continue;
+		        }
+		    } 
+		    else 
+		    {
+		        System.out.println("Skipping: " + month_1);
+		        
+		        // Click the 'Next' button using your exact XPath
+		        driver.findElement(By.xpath("(//button[contains(@class,'l1ovpqvx atm_npmupv_14b5rvc_10sa') and @type='button'])[2]")).click();
+
+		        // Use stalenessOf properly: Wait for the header we JUST clicked away from to be gone
+		        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+		        try 
+		        {
+		            wait.until(ExpectedConditions.stalenessOf(monthHeader));
+		        } catch (Exception e) 
+		        {
+		            // If it happens too fast, just proceed to the next iteration
+		        	System.out.println("Hi");
+		        }
+		    }
+		}
+		}
+		
+		//List<WebElement> allDates=driver.findElements(By.xpath("//div[@class='mjfhmhj atm_9s_11p5wf0 atm_dz_1u8mbql atm_n5_fvkkyg atm_84_hms6az atm_vy_1osqo2v atm_l8_1w78mzc atm_ks_zryt35 atm_fb_1cl4t0h s1uax1lc atm_gw_w1gvyb dir dir-ltr']/button"));
+		
+		
+		
+		
+		
+	}
+
